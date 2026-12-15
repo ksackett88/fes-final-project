@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Search for movies and sort the results." />
+    <title>Movie Search</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <nav class="nav container" aria-label="Main">
+        <a class="nav__logo" href="index.html">Movie Search</a>
+        <ul class="nav__links">
+          <li><a href="#search">Search</a></li>
+          <li><a href="#results">Results</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section id="search" class="search container">
+        <h1>Find a movie</h1>
+        <form id="search-form" class="search__form" role="search">
+          <label class="sr-only" for="search-input">Movie title</label>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Search by title"
+            autocomplete="off"
+            required
+          />
+          <button type="submit">Search</button>
+        </form>
+      </section>
+
+      <section id="results" class="results container">
+        <div class="results__header">
+          <h2>Results</h2>
+          <label for="sort-select">
+            Sort by
+            <select id="sort-select">
+              <option value="">Best match</option>
+              <option value="az">Title: A to Z</option>
+              <option value="za">Title: Z to A</option>
+              <option value="newest">Newest to oldest</option>
+              <option value="oldest">Oldest to newest</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- script.js shows the spinner while loading -->
+        <div id="spinner" class="spinner" role="status" hidden>
+          <span class="sr-only">Loading movies</span>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+
+        <!-- script.js adds the movie cards here -->
+        <div id="movie-list" class="movie-list"></div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>Built by Kelsey Sackett · Movie data from OMDb</p>
+      </div>
+    </footer>
+  </body>
+</html>
