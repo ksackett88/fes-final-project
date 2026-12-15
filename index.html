@@ -3,41 +3,75 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Search for movies and sort the results." />
-    <title>Movie Search</title>
+    <meta
+      name="description"
+      content="A late-night video store run by a raccoon. Search for movies and sort the shelves."
+    />
+    <title>Cache's Video Rental</title>
+    <link rel="icon" href="assets/cache-chewing.webp" />
     <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
   </head>
   <body>
     <header>
       <nav class="nav container" aria-label="Main">
-        <a class="nav__logo" href="index.html">Movie Search</a>
+        <p>Open late. Very late.</p>
         <ul class="nav__links">
           <li><a href="#search">Search</a></li>
-          <li><a href="#results">Results</a></li>
+          <li><a href="#results">Shelves</a></li>
         </ul>
       </nav>
     </header>
 
     <main>
-      <section id="search" class="search container">
-        <h1>Find a movie</h1>
-        <form id="search-form" class="search__form" role="search">
-          <label class="sr-only" for="search-input">Movie title</label>
-          <input
-            id="search-input"
-            type="search"
-            placeholder="Search by title"
-            autocomplete="off"
-            required
+      <section id="search" class="store">
+        <div class="store__wall container">
+          <h1 class="store__sign">Cache’s Video Rental</h1>
+          <p class="store__note">we do not talk about the chewed tapes</p>
+          <img
+            class="store__cache"
+            src="assets/cache-counter.webp"
+            width="388"
+            height="533"
+            alt="Cache, a toy raccoon, behind the counter with a strip of film in his teeth"
           />
-          <button type="submit">Search</button>
-        </form>
+        </div>
+
+        <div class="counter">
+          <div class="container">
+            <form id="search-form" class="search" role="search">
+              <label for="search-input">What are we watching?</label>
+              <div class="search__row">
+                <input
+                  id="search-input"
+                  type="search"
+                  placeholder="Movie title"
+                  autocomplete="off"
+                  required
+                />
+                <button type="submit">Search</button>
+              </div>
+            </form>
+
+            <div class="picks">
+              <p id="picks-label">Cache’s favorite words:</p>
+              <ul aria-labelledby="picks-label">
+                <li><button type="button" data-search="trash">trash</button></li>
+                <li><button type="button" data-search="heist">heist</button></li>
+                <li><button type="button" data-search="snack">snack</button></li>
+                <li><button type="button" data-search="midnight">midnight</button></li>
+              </ul>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <section id="results" class="results container">
-        <div class="results__header">
-          <h2>Results</h2>
+      <section id="results" class="results">
+        <div class="results__header container">
+          <div>
+            <h2>The shelves</h2>
+            <p id="result-count" aria-live="polite"></p>
+          </div>
           <label for="sort-select">
             Sort by
             <select id="sort-select">
@@ -50,20 +84,42 @@
           </label>
         </div>
 
-        <!-- script.js shows the spinner while loading -->
-        <div id="spinner" class="spinner" role="status" hidden>
-          <span class="sr-only">Loading movies</span>
-        </div>
-        <p id="message" class="message" aria-live="polite"></p>
+        <div class="container">
+          <!-- script.js shows this tape while movies are loading -->
+          <div id="spinner" class="spinner" role="status" hidden>
+            <div class="tape">
+              <span class="tape__reel"></span>
+              <span class="tape__reel"></span>
+            </div>
+            <p>Rewinding…</p>
+          </div>
 
-        <!-- script.js adds the movie cards here -->
-        <div id="movie-list" class="movie-list"></div>
+          <!-- script.js shows tangled Cache when a search doesn't work -->
+          <div class="notice">
+            <img
+              id="message-image"
+              src="assets/cache-tangled.webp"
+              width="380"
+              height="355"
+              alt=""
+              hidden
+            />
+            <p id="message" aria-live="polite">Nothing out yet. Search for a movie to stock the shelves.</p>
+          </div>
+
+          <!-- script.js adds the movies here -->
+          <div id="movie-list" class="movie-list"></div>
+        </div>
       </section>
     </main>
 
     <footer>
       <div class="container">
-        <p>Built by Kelsey Sackett · Movie data from OMDb</p>
+        <p class="footer__sticker">Be kind, rewind.</p>
+        <p class="footer__credit">
+          Built by <a href="https://kelseyverse.com">Kelsey Sackett</a>. Movie data from
+          <a href="https://www.omdbapi.com/">OMDb</a>.
+        </p>
       </div>
     </footer>
   </body>
